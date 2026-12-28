@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鑽床及砂磨機操作測驗（15+15題版）｜康軒版生活科技 2 上</title>
+  <style>
+    :root {
+      --bg-outer: #0b1120;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.24);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 12%, #1e293b 0%, var(--bg-outer) 70%);
+      color: var(--text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    #viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #stage {
+      width: 1920px;
+      height: 1080px;
+      background: linear-gradient(160deg, #0b1220 0%, #111827 55%, #172238 100%);
+      border: 2px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+      display: grid;
+      grid-template-rows: 96px 1fr 78px;
+      transform-origin: center center;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 42px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .badge {
+      width: 54px; height: 54px; border-radius: 12px;
+      background: repeating-linear-gradient(-45deg, #f59e0b, #f59e0b 12px, #0f172a 12px, #0f172a 24px);
+      display: flex; align-items: center; justify-content: center; border: 2px solid #fbbf24;
+    }
+    .badge span {
+      width: 34px; height: 34px; border-radius: 8px; background: #0f172a; color: #fbbf24;
+      font-weight: 900; font-size: 24px; display: flex; align-items: center; justify-content: center;
+    }
+    h1 { margin: 0; font-size: 30px; letter-spacing: 1px; }
+    .subtitle { font-size: 16px; color: var(--muted); }
+
+    .nav-tabs { display: flex; gap: 12px; }
+    .tab-btn {
+      background: #1e293b; color: var(--muted); border: 1px solid var(--border);
+      padding: 12px 22px; border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; border-color: #fde68a; }
+
+    .progress-pill {
+      background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.5); color: var(--accent-2);
+      padding: 12px 22px; border-radius: 999px; font-size: 20px; font-weight: 800; min-width: 210px; text-align: center;
+    }
+
+    main { padding: 26px 42px; overflow: hidden; display: flex; flex-direction: column; }
+    .view { display: none; height: 100%; flex-direction: column; gap: 18px; min-height: 0; }
+    .view.active { display: flex; }
+
+    .panel {
+      background: rgba(30, 41, 59, 0.82); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px 34px; display: flex; flex-direction: column; gap: 16px; min-height: 0;
+    }
+    .panel h2 { margin: 0; font-size: 26px; color: #fbbf24; }
+
+    .intro-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; height: 100%; }
+    .layer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .layer-card {
+      background: rgba(15, 23, 42, 0.75); border-left: 5px solid var(--accent);
+      border-radius: 12px; padding: 16px 18px;
+    }
+    .layer-card strong { display: block; font-size: 20px; color: #fde68a; margin-bottom: 6px; }
+    .layer-card p { margin: 0; font-size: 16px; color: #cbd5e1; line-height: 1.45; }
+
+    .student-form { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .student-form input {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; color: var(--text); font-size: 18px;
+    }
+
+    .weights-table { width: 100%; border-collapse: collapse; font-size: 20px; }
+    .weights-table th, .weights-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; }
+    .weights-table th { color: var(--accent-2); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #0f172a; border: none;
+      border-radius: 14px; padding: 15px 28px; font-size: 21px; font-weight: 900; cursor: pointer;
+    }
+    .btn-secondary {
+      background: #1e293b; color: var(--text); border: 1px solid var(--accent-2);
+      border-radius: 12px; padding: 13px 22px; font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, #22c55e, #15803d); color: #052e16; border: none;
+      border-radius: 12px; padding: 13px 26px; font-size: 19px; font-weight: 900; cursor: pointer;
+    }
+
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .q-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .q-dot {
+      width: 38px; height: 38px; border-radius: 9px; background: #0f172a; border: 1px solid var(--border);
+      color: var(--muted); font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .q-dot.current { border-color: #fbbf24; color: #fbbf24; box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35); }
+    .q-dot.answered { background: rgba(56, 189, 248, 0.22); border-color: var(--accent-2); color: #e0f2fe; }
+
+    .question-box {
+      background: rgba(30, 41, 59, 0.88); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 36px 44px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tag {
+      display: inline-block; background: rgba(245, 158, 11, 0.18); color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45); padding: 6px 14px; border-radius: 999px;
+      font-size: 16px; font-weight: 700; margin-right: 10px;
+    }
+    .q-text { font-size: 32px; line-height: 1.48; font-weight: 700; margin: 18px 0 28px; }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .opt-btn {
+      background: #0f172a; border: 2px solid var(--border); border-radius: 16px;
+      padding: 22px 26px; text-align: left; color: var(--text); font-size: 24px; font-weight: 600; cursor: pointer;
+    }
+    .opt-btn:hover { border-color: var(--accent-2); }
+    .opt-btn.selected { background: rgba(56, 189, 248, 0.2); border-color: var(--accent-2); color: #f0f9ff; }
+
+    .notice-bar {
+      background: rgba(15, 23, 42, 0.85); border-left: 6px solid var(--accent-2);
+      border-radius: 12px; padding: 16px 22px; font-size: 20px; color: #e2e8f0;
+    }
+
+    .report-grid { display: grid; grid-template-columns: 540px 1fr; gap: 24px; height: 100%; min-height: 0; }
+    .score-card { align-items: center; text-align: center; justify-content: center; }
+    .big-score { font-size: 104px; font-weight: 900; color: #fbbf24; line-height: 1; margin: 8px 0; }
+    .comment-box {
+      background: rgba(15, 23, 42, 0.85); border-left: 6px solid var(--accent);
+      border-radius: 14px; padding: 18px 22px; font-size: 20px; line-height: 1.6; text-align: left; width: 100%;
+    }
+    .wrong-scroll {
+      overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; padding-right: 8px;
+    }
+    .wrong-card {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(239, 68, 68, 0.45);
+      border-left: 6px solid var(--danger); border-radius: 14px; padding: 18px 22px;
+    }
+    .wrong-card .q { font-size: 21px; font-weight: 700; margin-bottom: 8px; }
+    .wrong-card .ans { font-size: 18px; color: #fca5a5; margin-bottom: 6px; }
+    .wrong-card .exp { font-size: 18px; color: #bbf7d0; line-height: 1.5; }
+    .perfect-box {
+      background: rgba(34, 197, 94, 0.14); border: 2px solid var(--ok);
+      border-radius: 16px; padding: 28px; font-size: 24px; color: #dcfce7; text-align: center;
+    }
+
+    footer {
+      display: flex; align-items: center; justify-content: space-between; padding: 0 42px;
+      background: rgba(15, 23, 42, 0.92); border-top: 1px solid var(--border); font-size: 18px;
+    }
+    .footer-actions { display: flex; gap: 14px; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <header>
+        <div class="brand">
+          <div class="badge"><span>!</span></div>
+          <div>
+            <h1>鑽床及砂磨機操作測驗</h1>
+            <div class="subtitle">康軒版生活科技 2 上｜是非 15 題 (50分) ＋ 選擇 15 題 (50分) ＝ 總分 100 分</div>
+          </div>
+        </div>
+        <div class="nav-tabs">
+          <button class="tab-btn active" data-view="intro">測驗說明</button>
+          <button class="tab-btn" data-view="tf">是非題 (15題)</button>
+          <button class="tab-btn" data-view="mcq">選擇題 (15題)</button>
+          <button class="tab-btn" data-view="report">成績與錯題解析</button>
+        </div>
+        <div class="progress-pill" id="progress-pill">已作答：0 / 30</div>
+      </header>
+
+      <main>
+        <!-- INTRO -->
+        <section class="view active" id="view-intro">
+          <div class="intro-grid">
+            <div class="panel">
+              <h2>核心目標與四層次掌握指標</h2>
+              <p style="margin:0; font-size:21px; color:#e2e8f0;">
+                核心目標：<strong>安全第一、能正確操作基本功能、並具備排查異常的意識</strong>。
+              </p>
+              <div class="layer-grid">
+                <div class="layer-card">
+                  <strong>1. 安全規範與防護</strong>
+                  <p>護目鏡、綁長髮、捲袖口、嚴禁戴手套、黃線區單人操作、夾具固定。</p>
+                </div>
+                <div class="layer-card">
+                  <strong>2. 機具名稱、用途與構造</strong>
+                  <p>鑽床鑽圓孔、線鋸機鋸曲線、砂磨機修毛邊；辨識開關、夾頭、砂盤、砂帶、擋塊。</p>
+                </div>
+                <div class="layer-card">
+                  <strong>3. 正確操作流程</strong>
+                  <p>放墊木、拔夾頭鑰匙、均勻進給、砂盤左半側研磨、停機後以毛刷清屑。</p>
+                </div>
+                <div class="layer-card">
+                  <strong>4. 異常察覺與求助</strong>
+                  <p>聽聞異音／燒焦味／劇烈震動立即停機斷電通報；換刀與調校由教師處理。</p>
+                </div>
+              </div>
+              <div class="student-form" style="margin-top:auto;">
+                <input id="stu-class" type="text" placeholder="班級（例：802）" />
+                <input id="stu-seat" type="text" placeholder="座號（例：15）" />
+                <input id="stu-name" type="text" placeholder="姓名" />
+              </div>
+              <button class="btn-primary" id="start-btn">開始作答（進入是非題）</button>
+            </div>
+
+            <div class="panel">
+              <h2>計分規則與作答說明</h2>
+              <table class="weights-table">
+                <thead>
+                  <tr><th>測驗項目</th><th>題數</th><th>每題配分</th><th>小計</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>是非題</td><td>15 題</td><td>約 3.33 分（50÷15）</td><td><strong>50 分</strong></td></tr>
+                  <tr><td>選擇題</td><td>15 題</td><td>約 3.33 分（50÷15）</td><td><strong>50 分</strong></td></tr>
+                  <tr><td>合計</td><td>30 題</td><td>—</td><td><strong>100 分</strong></td></tr>
+                </tbody>
+              </table>
+              <div class="notice-bar" style="margin-top:auto;">
+                完成作答後按右下角或上方<strong>「送出答案」</strong>，系統會立即公布總分、給予適合國中生的能力評語，並逐題列出<strong>寫錯題目的解答說明</strong>。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TF -->
+        <section class="view" id="view-tf">
+          <div class="quiz-top">
+            <div id="tf-label" style="font-size:21px; color:var(--accent-2); font-weight:700;">是非題 第 1 / 15 題（共 50 分）</div>
+            <div class="q-dots" id="tf-dots"></div>
+          </div>
+          <div class="question-box">
+            <div>
+              <span class="tag" id="tf-layer"></span>
+              <span class="tag" id="tf-machine"></span>
+              <p class="q-text" id="tf-text"></p>
+              <div class="options-grid" style="max-width:960px;">
+                <button class="opt-btn" data-tf="true">○ 是（正確）</button>
+                <button class="opt-btn" data-tf="false">✕ 非（錯誤）</button>
+              </div>
+            </div>
+            <div class="notice-bar">作答採送出後統一公布成績與錯題解析；可隨時切換題號檢查。</div>
+          </div>
+        </section>
+
+        <!-- MCQ -->
+        <section class="view" id="view-mcq">
+          <div class="quiz-top">
+            <div id="mcq-label" style="font-size:21px; color:var(--accent-2); font-weight:700;">選擇題 第 1 / 15 題（共 50 分）</div>
+            <div class="q-dots" id="mcq-dots"></div>
+          </div>
+          <div class="question-box">
+            <div>
+              <span class="tag" id="mcq-layer"></span>
+              <span class="tag" id="mcq-machine"></span>
+              <p class="q-text" id="mcq-text"></p>
+              <div class="options-grid" id="mcq-options"></div>
+            </div>
+            <div class="notice-bar">完成 15 題選擇題後，點擊「送出答案」即可查看成績、能力評語與錯題解答。</div>
+          </div>
+        </section>
+
+        <!-- REPORT -->
+        <section class="view" id="view-report">
+          <div class="report-grid">
+            <div class="panel score-card">
+              <div id="rep-student" style="font-size:21px; color:var(--muted);">學生：未填寫</div>
+              <div class="big-score" id="rep-total">0</div>
+              <div style="font-size:22px; color:#cbd5e1;">滿分 100 分（是非 <span id="rep-tf">0</span> / 50、選擇 <span id="rep-mcq">0</span> / 50）</div>
+              <div class="comment-box" id="rep-comment" style="margin-top:18px;">尚未送出答案，請先完成作答並點擊「送出答案」。</div>
+              <div style="display:flex; gap:12px; margin-top:20px;">
+                <button class="btn-secondary" id="review-quiz-btn">返回檢查作答</button>
+                <button class="btn-primary" id="retry-btn">重新作答</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 id="wrong-heading">寫錯題目解答說明（0 題）</h2>
+                <span class="tag" id="wrong-count-tag">錯題數：0</span>
+              </div>
+              <div class="wrong-scroll" id="wrong-list">
+                <div class="notice-bar">送出答案後，所有寫錯的題目、你的作答、正確答案與詳細解析會列在這裡。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div id="footer-status">視窗縮放時畫面會自動保持 16:9 等比顯示。</div>
+        <div class="footer-actions">
+          <button class="btn-secondary" id="prev-btn">上一題</button>
+          <button class="btn-secondary" id="next-btn">下一題</button>
+          <button class="btn-submit" id="submit-btn">送出答案並公布成績</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    function fitStage() {
+      const stage = document.getElementById('stage');
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitStage);
+    fitStage();
+
+    const TF_BANK = [
+      { layer: "安全規範與防護", machine: "共通", q: "操作鑽床或砂磨機時，為了防木屑刮傷手，應配戴棉質手套。", ans: false, exp: "嚴禁戴手套！旋轉部件極易捲入布料，造成嚴重拉扯傷害。" },
+      { layer: "安全規範與防護", machine: "共通", q: "黃線安全工作區每次僅限一人操作，同組同學不可推擠或聊天干擾。", ans: true, exp: "正確，區域控管能避免分心與碰撞。" },
+      { layer: "安全規範與防護", machine: "共通", q: "長髮同學操作前必須紮起，袖口與飾品也應收妥。", ans: true, exp: "正確，可避免捲入旋轉軸或夾頭。" },
+      { layer: "安全規範與防護", machine: "鑽床", q: "鑽孔前只需用手按住木料即可，不需要使用虎鉗或 C/F 夾固定。", ans: false, exp: "錯誤！必須以夾具確實固定木料，防止工件旋轉甩飛。" },
+      { layer: "機具名稱與構造", machine: "鑽床", q: "鑽床夾頭鎖緊鑽頭後，夾頭鑰匙可留在夾頭上方便下次使用。", ans: false, exp: "錯誤！啟動前必須立即拔除夾頭鑰匙，否則會高速甩飛傷人。" },
+      { layer: "機具名稱與構造", machine: "鑽床", q: "鑽孔時在木料下方放置墊木，可保護工作台並減少出口毛邊。", ans: true, exp: "正確，墊木也能協助穩住工件。" },
+      { layer: "機具名稱與構造", machine: "共通", q: "修整木料毛邊通常使用砂磨機，鑽圓孔則使用鑽床。", ans: true, exp: "正確，依加工需求選對機具。" },
+      { layer: "操作流程", machine: "鑽床", q: "鑽孔快要鑽穿木料時，應減緩下壓速度，避免木料劈裂或卡刀。", ans: true, exp: "正確，慢工出細活可降低斷鑽頭與劈裂風險。" },
+      { layer: "操作流程", machine: "共通", q: "機器剛關電但還在慣性轉動時，可先用嘴吹掉木屑。", ans: false, exp: "錯誤！須等完全停止轉動後用毛刷清理，不可徒手或用嘴吹。" },
+      { layer: "操作流程", machine: "砂磨機", q: "使用砂磨機時，應先開電源等轉速穩定後再送料研磨。", ans: true, exp: "正確，避免啟動瞬間反彈或卡料。" },
+      { layer: "操作流程", machine: "砂磨機", q: "圓盤砂紙盤右半側向上旋轉，最適合用來大力下壓研磨。", ans: false, exp: "錯誤！砂盤左半側向下壓緊工作台才安全；右半側易將木料抬起彈飛。" },
+      { layer: "操作流程", machine: "砂磨機", q: "使用砂帶研磨平面或長邊時，木料應靠緊擋板以防隨砂帶飛出。", ans: true, exp: "正確，擋板提供支撐並降低飛出風險。" },
+      { layer: "操作流程", machine: "砂磨機", q: "為了修整極小碎木片，直接用手指捏著靠向砂帶最省事。", ans: false, exp: "錯誤！不可研磨過小木料，應保持安全距離並使用治具。" },
+      { layer: "異常察覺與求助", machine: "共通", q: "操作中聞到燒焦味或聽到尖銳異音，應立刻停機、斷電並通報老師。", ans: true, exp: "正確，異常停機是核心安全意識。" },
+      { layer: "異常察覺與求助", machine: "鑽床", q: "遇到更換皮帶輪轉速或拆裝夾頭時，學生應自行拿扳手拆開調整。", ans: false, exp: "錯誤！換刀與皮帶輪調校具潛在風險，應由教師統一處理。" }
+    ];
+
+    const MCQ_BANK = [
+      { layer: "機具名稱與構造", machine: "共通", q: "下列哪一項加工需求最適合使用「線鋸機」？", opts: ["鑽出精準圓孔", "鋸切複雜曲線輪廓", "大面積整平木板", "攻牙鎖螺絲"], ans: 1, exp: "線鋸機擅長鋸切曲線；鑽圓孔用鑽床，修毛邊用砂磨機。" },
+      { layer: "機具名稱與構造", machine: "鑽床", q: "鑽床中負責夾持鑽頭並傳遞旋轉動力的部位是？", opts: ["集塵口", "夾頭", "擋塊", "砂帶緊度把手"], ans: 1, exp: "夾頭用來鎖緊鑽頭。" },
+      { layer: "操作流程", machine: "鑽床", q: "鑽床操作前，下列哪一項不是學生應自行完成的調校？", opts: ["戴護目鏡", "擺放墊木", "調整皮帶箱內皮帶輪轉速", "確認工作台無雜物"], ans: 2, exp: "皮帶輪轉速調整由教師在課前完成。" },
+      { layer: "操作流程", machine: "砂磨機", q: "砂磨機砂盤逆時針旋轉時，正確的研磨區域在？", opts: ["左半側（向下壓緊工作台）", "右半側（向上抬起）", "盤面最頂端邊緣", "集塵口內部"], ans: 0, exp: "左半側向下旋轉，可將工件壓向工作台。" },
+      { layer: "機具名稱與構造", machine: "砂磨機", q: "砂帶區「擋塊（靠板）」的主要功能為何？", opts: ["收集木屑", "頂住木料防止隨砂帶飛出", "調整砂帶鬆緊", "冷卻馬達"], ans: 1, exp: "擋塊可擋住木料，避免被砂帶帶走。" },
+      { layer: "安全規範與防護", machine: "共通", q: "清理木屑時，最安全的做法是？", opts: ["用手撥除", "用嘴吹氣", "停機完全停止後用毛刷清理", "戴手套擦拭"], ans: 2, exp: "停機且完全停止後使用毛刷。" },
+      { layer: "異常察覺與求助", machine: "共通", q: "砂磨機運轉時出現劇烈震動與焦味，第一步應？", opts: ["加大下壓力量磨平", "立即停機、切斷電源並通報老師", "請同學幫忙扶住機身", "噴水降溫"], ans: 1, exp: "第一時間停機斷電並通報教師。" },
+      { layer: "操作流程", machine: "鑽床", q: "鑽孔時「進給把手」應如何操作？", opts: ["猛力往下壓", "緩慢均勻下拉，貫穿前減速", "快速上下抽動", "單手離開工作台去滑手機"], ans: 1, exp: "均勻進給、貫穿前減速。" },
+      { layer: "安全規範與防護", machine: "共通", q: "下列何者屬於正確的個人防護做法？", opts: ["戴護目鏡、綁長髮、不戴手套", "戴護目鏡、戴毛線手套", "穿寬鬆帽T、戴項鍊", "只戴口罩不戴護目鏡"], ans: 0, exp: "護目鏡＋綁長髮＋嚴禁手套。" },
+      { layer: "機具名稱與構造", machine: "砂磨機", q: "砂磨機機身側面的「集塵口」主要用途是？", opts: ["固定工作台", "連接集塵設備減少粉塵", "調整進給深度", "鎖緊砂盤"], ans: 1, exp: "配合集塵設備降低粉塵危害。" },
+      { layer: "操作流程", machine: "砂磨機", q: "研磨木料時「隨時移動木料」的主要目的是？", opts: ["加快馬達轉速", "避免局部過熱或磨出凹痕", "讓砂帶鬆脫", "減少使用護目鏡"], ans: 1, exp: "均勻移動可避免凹痕與燒焦。" },
+      { layer: "安全規範與防護", machine: "共通", q: "黃線區外排隊等待操作的同學應該？", opts: ["在黃線內走動聊天", "推擠前方同學", "在黃線外保持安全距離、不干擾操作者", "提前伸手拿工具"], ans: 2, exp: "維持安全距離，不干擾操作者。" },
+      { layer: "操作流程", machine: "鑽床", q: "鑽孔完成後，正確的收尾順序包含？", opts: ["直接用手拔出木料", "復歸拉桿、關電源、等鑽頭停止再取下", "先拆夾頭再關電", "開著電源清木屑"], ans: 1, exp: "復歸、斷電、等完全停止。" },
+      { layer: "機具名稱與構造", machine: "鑽床", q: "工作台高度固緊把手的作用是？", opts: ["調整平台高度並鎖定", "控制電源開關", "更換鑽頭", "吹走木屑"], ans: 0, exp: "調整並固定工作台高度。" },
+      { layer: "異常察覺與求助", machine: "砂磨機", q: "發現砂帶跑偏或鬆脫時，正確作法是？", opts: ["硬撐磨完再說", "停止操作並請老師調整", "用膠帶黏貼砂帶", "加快轉速甩正"], ans: 1, exp: "立即停止並由教師處理。" }
+    ];
+
+    const state = {
+      view: 'intro',
+      tfIdx: 0,
+      mcqIdx: 0,
+      tfAns: Array(15).fill(null),
+      mcqAns: Array(15).fill(null),
+      submitted: false
+    };
+
+    function switchView(v) {
+      state.view = v;
+      document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+      document.getElementById('view-' + v).classList.add('active');
+      document.querySelectorAll('header .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      if (v === 'tf') renderTF();
+      if (v === 'mcq') renderMCQ();
+      if (v === 'report') renderReport();
+      updateProgress();
+    }
+
+    document.querySelectorAll('header .tab-btn').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+    document.getElementById('start-btn').addEventListener('click', () => switchView('tf'));
+    document.getElementById('review-quiz-btn').addEventListener('click', () => switchView('tf'));
+    document.getElementById('retry-btn').addEventListener('click', () => {
+      state.tfAns.fill(null); state.mcqAns.fill(null); state.submitted = false; state.tfIdx = 0; state.mcqIdx = 0;
+      switchView('intro');
+    });
+
+    function renderDots(id, arr, cur, onClick) {
+      const el = document.getElementById(id);
+      el.innerHTML = '';
+      arr.forEach((v, i) => {
+        const b = document.createElement('button');
+        b.className = 'q-dot' + (i === cur ? ' current' : '') + (v !== null ? ' answered' : '');
+        b.textContent = i + 1;
+        b.onclick = () => onClick(i);
+        el.appendChild(b);
+      });
+    }
+
+    function renderTF() {
+      const q = TF_BANK[state.tfIdx];
+      document.getElementById('tf-label').textContent = `是非題 第 ${state.tfIdx + 1} / 15 題（共 50 分）`;
+      document.getElementById('tf-layer').textContent = q.layer;
+      document.getElementById('tf-machine').textContent = q.machine;
+      document.getElementById('tf-text').textContent = `${state.tfIdx + 1}. ${q.q}`;
+      const chosen = state.tfAns[state.tfIdx];
+      document.querySelectorAll('[data-tf]').forEach(btn => {
+        btn.classList.toggle('selected', chosen === (btn.dataset.tf === 'true'));
+      });
+      renderDots('tf-dots', state.tfAns, state.tfIdx, i => { state.tfIdx = i; renderTF(); });
+    }
+
+    document.querySelectorAll('[data-tf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tfAns[state.tfIdx] = btn.dataset.tf === 'true';
+        renderTF();
+        updateProgress();
+      });
+    });
+
+    function renderMCQ() {
+      const q = MCQ_BANK[state.mcqIdx];
+      document.getElementById('mcq-label').textContent = `選擇題 第 ${state.mcqIdx + 1} / 15 題（共 50 分）`;
+      document.getElementById('mcq-layer').textContent = q.layer;
+      document.getElementById('mcq-machine').textContent = q.machine;
+      document.getElementById('mcq-text').textContent = `${state.mcqIdx + 1}. ${q.q}`;
+      const box = document.getElementById('mcq-options');
+      box.innerHTML = '';
+      const chosen = state.mcqAns[state.mcqIdx];
+      q.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn' + (chosen === i ? ' selected' : '');
+        b.textContent = `${['A','B','C','D'][i]}. ${opt}`;
+        b.onclick = () => {
+          state.mcqAns[state.mcqIdx] = i;
+          renderMCQ();
+          updateProgress();
+        };
+        box.appendChild(b);
+      });
+      renderDots('mcq-dots', state.mcqAns, state.mcqIdx, i => { state.mcqIdx = i; renderMCQ(); });
+    }
+
+    function updateProgress() {
+      const done = state.tfAns.filter(x => x !== null).length + state.mcqAns.filter(x => x !== null).length;
+      document.getElementById('progress-pill').textContent = state.submitted
+        ? `已公布成績`
+        : `已作答：${done} / 30`;
+    }
+
+    function getStudentComment(score) {
+      if (score >= 95) return "【安全達人級】你對鑽床與砂磨機的安全紅線、構造與流程掌握得非常扎實！在老師監督下已具備進入實作的良好基礎，記得保持零分心的操作習慣。";
+      if (score >= 85) return "【穩健操作級】整體觀念很不錯，能正確辨識多數機具與安全步驟。建議把錯題解析再看一次，尤其是砂盤研磨位置與停機清理細節。";
+      if (score >= 70) return "【尚需加強級】你已具備基本概念，但部分安全規範或操作順序還不夠熟練。正式上機前請先複習錯題，並向老師確認夾具固定與異常停機流程。";
+      return "【安全警示級】目前對電動加工機具的安全防護與操作流程還不夠熟悉，暫不建議直接上機。請先完整複習課堂簡報與錯題說明，再重新測驗一次！";
+    }
+
+    function submitQuiz() {
+      const unanswered = state.tfAns.filter(x => x === null).length + state.mcqAns.filter(x => x === null).length;
+      if (unanswered > 0) {
+        const ok = confirm(`尚有 ${unanswered} 題未作答（未作答將以 0 分計算），確定要送出答案並公布成績嗎？`);
+        if (!ok) return;
+      }
+      state.submitted = true;
+      switchView('report');
+    }
+
+    function renderReport() {
+      const tfCorrect = state.tfAns.reduce((acc, v, i) => acc + (v === TF_BANK[i].ans ? 1 : 0), 0);
+      const mcqCorrect = state.mcqAns.reduce((acc, v, i) => acc + (v === MCQ_BANK[i].ans ? 1 : 0), 0);
+      const tfScore = (tfCorrect / 15) * 50;
+      const mcqScore = (mcqCorrect / 15) * 50;
+      const total = tfScore + mcqScore;
+
+      const cls = document.getElementById('stu-class').value.trim() || '未填班級';
+      const seat = document.getElementById('stu-seat').value.trim() || '-';
+      const name = document.getElementById('stu-name').value.trim() || '未填姓名';
+      document.getElementById('rep-student').textContent = `學生：${cls}　座號：${seat}　姓名：${name}`;
+      document.getElementById('rep-total').textContent = Number.isInteger(total) ? total : total.toFixed(1);
+      document.getElementById('rep-tf').textContent = Number.isInteger(tfScore) ? tfScore : tfScore.toFixed(1);
+      document.getElementById('rep-mcq').textContent = Number.isInteger(mcqScore) ? mcqScore : mcqScore.toFixed(1);
+      document.getElementById('rep-comment').textContent = getStudentComment(total);
+
+      const wrongs = [];
+      TF_BANK.forEach((q, i) => {
+        if (state.tfAns[i] !== q.ans) {
+          const userTxt = state.tfAns[i] === null ? '未作答' : (state.tfAns[i] ? '是（○）' : '非（✕）');
+          const ansTxt = q.ans ? '是（○）' : '非（✕）';
+          wrongs.push({ type: `是非題 第 ${i + 1} 題`, q: q.q, userTxt, ansTxt, exp: q.exp });
+        }
+      });
+      MCQ_BANK.forEach((q, i) => {
+        if (state.mcqAns[i] !== q.ans) {
+          const labels = ['A','B','C','D'];
+          const userTxt = state.mcqAns[i] === null ? '未作答' : `${labels[state.mcqAns[i]]}. ${q.opts[state.mcqAns[i]]}`;
+          const ansTxt = `${labels[q.ans]}. ${q.opts[q.ans]}`;
+          wrongs.push({ type: `選擇題 第 ${i + 1} 題`, q: q.q, userTxt, ansTxt, exp: q.exp });
+        }
+      });
+
+      document.getElementById('wrong-heading').textContent = `寫錯題目解答說明（${wrongs.length} 題）`;
+      document.getElementById('wrong-count-tag').textContent = `錯題數：${wrongs.length}`;
+      const list = document.getElementById('wrong-list');
+      list.innerHTML = '';
+
+      if (wrongs.length === 0) {
+        list.innerHTML = '<div class="perfect-box">太厲害了！30 題全部答對，沒有寫錯的題目，完全符合安全操作標準！</div>';
+      } else {
+        wrongs.forEach(w => {
+          const card = document.createElement('div');
+          card.className = 'wrong-card';
+          card.innerHTML = `
+            <div class="q">[${w.type}] ${w.q}</div>
+            <div class="ans">你的作答：${w.userTxt}　｜　正確答案：${w.ansTxt}</div>
+            <div class="exp">解答說明：${w.exp}</div>
+          `;
+          list.appendChild(card);
+        });
+      }
+    }
+
+    document.getElementById('prev-btn').onclick = () => {
+      if (state.view === 'tf' && state.tfIdx > 0) { state.tfIdx--; renderTF(); }
+      else if (state.view === 'mcq' && state.mcqIdx > 0) { state.mcqIdx--; renderMCQ(); }
+      else if (state.view === 'mcq') switchView('tf');
+    };
+    document.getElementById('next-btn').onclick = () => {
+      if (state.view === 'intro') switchView('tf');
+      else if (state.view === 'tf') {
+        if (state.tfIdx < 14) { state.tfIdx++; renderTF(); }
+        else switchView('mcq');
+      } else if (state.view === 'mcq') {
+        if (state.mcqIdx < 14) { state.mcqIdx++; renderMCQ(); }
+        else submitQuiz();
+      }
+    };
+    document.getElementById('submit-btn').onclick = submitQuiz;
+  </script>
+</body>
+</html>
